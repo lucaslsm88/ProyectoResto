@@ -4,6 +4,12 @@
 .env*
 !.env.example
 
+# Generated environment file (produced by scripts/generate-env.js from .env.local)
+src/environments/env.ts
+
+# Firebase config (contains credentials — values live in .env.local instead)
+firebase-applet-config.json
+
 # Compiled output
 /dist
 /tmp
@@ -45,3 +51,4 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+.env.local

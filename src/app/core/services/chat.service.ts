@@ -1,20 +1,21 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { GoogleGenAI } from '@google/genai';
 import { FirestoreService } from './firestore.service';
+import { env } from '../../../environments/env';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ChatService {
   private firestore = inject(FirestoreService);
+  private platformId = inject(PLATFORM_ID);
   private ai: GoogleGenAI;
 
   constructor() {
-    try {
-      // @ts-ignore - GEMINI_API_KEY is injected by the build system
-      this.ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
-    } catch (e) {
-      console.warn('Gemini API key not found. Chat will not work.');
+    if (isPlatformBrowser(this.platformId)) {
+      this.ai = new GoogleGenAI({ apiKey: env.geminiApiKey });
+    } else {
       this.ai = new GoogleGenAI({ apiKey: 'dummy' });
     }
   }

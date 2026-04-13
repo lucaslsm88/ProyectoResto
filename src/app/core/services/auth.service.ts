@@ -1,6 +1,7 @@
 import { Injectable, signal, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { auth, db } from '../../../firebase';
+import { env } from '../../../environments/env';
 import { 
   signInWithPopup, 
   GoogleAuthProvider, 
@@ -51,7 +52,7 @@ export class AuthService {
       } else {
         // If it's the first user (the owner), we can bootstrap them as admin.
         // The firestore rules allow the verified email to act as admin.
-        if (user.email === 'lucas.marino.lsm@gmail.com' && user.emailVerified) {
+        if (user.email === env.adminEmail && user.emailVerified) {
           const newUser: AppUser = {
             uid: user.uid,
             email: user.email,

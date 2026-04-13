@@ -1,9 +1,10 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+import { env } from './environments/env';
 
-// Initialize Firebase SDK
-export const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const { firestoreDatabaseId, ...firebaseOptions } = env.firebase;
+
+export const app = initializeApp(firebaseOptions);
+export const db = getFirestore(app, firestoreDatabaseId);
 export const auth = getAuth(app);
