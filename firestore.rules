@@ -1,0 +1,93 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return request.auth != null && (
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin') ||
+        ('email' in request.auth.token && request.auth.token.email == "lucas.marino.lsm@gmail.com" && request.auth.token.email_verified == true)
+      );
+    }
+    
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    function uidNotModified() {
+      return !('uid' in request.resource.data) || request.resource.data.uid == resource.data.uid;
+    }
+    
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+    
+    function isValidString(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+    
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() >= minLen &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidSettings() {
+      return hasOnlyAllowedFields(['name', 'mapsUrl', 'menuUrl', 'menuPdfUrl', 'allergensText', 'allergensPdfUrl']) &&
+             isValidString('name', 1, 100) &&
+             isValidOptionalString('mapsUrl', 0, 500) &&
+             isValidOptionalString('menuUrl', 0, 500) &&
+             isValidOptionalString('menuPdfUrl', 0, 1048576) &&
+             isValidOptionalString('allergensText', 0, 1048576) &&
+             isValidOptionalString('allergensPdfUrl', 0, 1048576);
+    }
+    
+    function isValidDailyInfo() {
+      return hasOnlyAllowedFields(['text', 'active', 'createdAt']) &&
+             isValidString('text', 1, 500) &&
+             request.resource.data.active is bool &&
+             isValidString('createdAt', 10, 50);
+    }
+    
+    function isValidUser() {
+      return hasOnlyAllowedFields(['name', 'email', 'role', 'uid']) &&
+             isValidString('name', 1, 100) &&
+             isValidEmail(request.resource.data.email) &&
+             request.resource.data.role == 'admin' &&
+             request.resource.data.uid is string;
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidSettings() && docId == 'global';
+      allow update: if isAdmin() && isValidSettings() && docId == 'global';
+      allow delete: if false;
+    }
+
+    match /daily_info/{infoId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidDailyInfo();
+      allow update: if isAdmin() && isValidDailyInfo();
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAdmin() && isValidUser() && request.resource.data.uid == userId;
+      allow update: if isAdmin() && isValidUser() && uidNotModified();
+      allow delete: if isAdmin();
+    }
+  }
+}

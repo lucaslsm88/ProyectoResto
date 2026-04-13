@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "restobot-db",
+      "rules": "firestore.rules"
+    }
+  ]
+}
