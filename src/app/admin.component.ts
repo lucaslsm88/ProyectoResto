@@ -140,7 +140,7 @@ import { ChatService } from './core/services/chat.service';
               
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Menu PDF -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center gap-4 h-64 border-dashed border-2 border-gray-200 transition-all group relative" [class.hover:border-emerald-500]="!settingsForm.menuPdfUrl" [class.hover:bg-emerald-50/50]="!settingsForm.menuPdfUrl" [class.cursor-pointer]="!settingsForm.menuPdfUrl">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center gap-4 min-h-[16rem] border-dashed border-2 border-gray-200 transition-all group relative" [class.hover:border-emerald-500]="!settingsForm.menuPdfUrl" [class.hover:bg-emerald-50/50]="!settingsForm.menuPdfUrl" [class.cursor-pointer]="!settingsForm.menuPdfUrl">
                   @if (!settingsForm.menuPdfUrl) {
                     <input type="file" accept="application/pdf" (change)="uploadPdf($event, 'menu')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
                     <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -159,7 +159,7 @@ import { ChatService } from './core/services/chat.service';
                       <h3 class="font-semibold text-gray-900">Menú Cargado</h3>
                       <p class="text-sm text-gray-500 mt-1">El menú está disponible para el bot</p>
                     </div>
-                    <div class="flex gap-2 z-10 mt-2">
+                    <div class="flex flex-wrap justify-center gap-2 z-10 mt-2 w-full">
                       <button (click)="downloadMenu()" class="px-3 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-sm font-medium hover:bg-emerald-100 transition-colors flex items-center gap-1">
                         <mat-icon class="text-[18px]">download</mat-icon> Descargar
                       </button>
@@ -177,7 +177,7 @@ import { ChatService } from './core/services/chat.service';
                 </div>
                 
                 <!-- Allergens PDF -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center gap-4 h-64 border-dashed border-2 border-gray-200 transition-all group relative" [class.opacity-50]="isProcessingAllergens()" [class.hover:border-amber-500]="!settingsForm.allergensText" [class.hover:bg-amber-50/50]="!settingsForm.allergensText" [class.cursor-pointer]="!settingsForm.allergensText">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center gap-4 min-h-[16rem] border-dashed border-2 border-gray-200 transition-all group relative" [class.opacity-50]="isProcessingAllergens()" [class.hover:border-amber-500]="!settingsForm.allergensText" [class.hover:bg-amber-50/50]="!settingsForm.allergensText" [class.cursor-pointer]="!settingsForm.allergensText">
                   @if (isProcessingAllergens()) {
                     <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
                       <mat-icon class="animate-spin text-[32px]">autorenew</mat-icon>
@@ -204,7 +204,7 @@ import { ChatService } from './core/services/chat.service';
                       <h3 class="font-semibold text-gray-900">Alérgenos Procesados</h3>
                       <p class="text-sm text-gray-500 mt-1">Guardados y listos para el bot</p>
                     </div>
-                    <div class="flex gap-2 z-10 mt-2">
+                    <div class="flex flex-wrap justify-center gap-2 z-10 mt-2 w-full">
                       <button (click)="downloadAllergens()" class="px-3 py-2 bg-amber-50 text-amber-700 border border-amber-200 rounded-lg text-sm font-medium hover:bg-amber-100 transition-colors flex items-center gap-1">
                         <mat-icon class="text-[18px]">download</mat-icon> Descargar
                       </button>
